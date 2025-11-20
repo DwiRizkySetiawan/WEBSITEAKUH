@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB GUE - Dark Mode Layout</title>
+    
+    <style>
+        /* Dark Mode Theme - Menggunakan CSS Grid */
+        /* --- 1. Reset dan Styling Dasar --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Warna latar belakang gelap untuk tema Dark Mode */
+            background-color: #2c3e50; 
+            font-family: 'Open Sans', Arial, sans-serif;
+            color: #ecf0f1; /* Teks terang */
+            padding: 20px;
+        }
+
+        /* Styling Tabel Utama agar berfungsi seperti Container Grid */
+        table {
+            width: 90%; 
+            max-width: 1100px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #34495e; /* Warna container sedikit lebih terang dari body */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Bayangan lebih gelap */
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* --- 2. Header (WEB GUE) --- */
+        /* td di row pertama (Header) */
+        tr:first-child td {
+            background-color: #2980b9; /* Biru gelap/Navy untuk Header */
+            color: white;
+            padding: 15px 0;
+            border-bottom: 2px solid #3498db;
+        }
+
+        /* Styling Marquee */
+        tr:first-child h1 {
+            font-size: 2.4em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* --- 3. Kolom Utama (Menu & Konten) --- */
+        /* td di row kedua (Menu dan Content) */
+        tr:nth-child(2) td {
+            padding: 0; 
+            border: none;
+            vertical-align: top;
+        }
+        
+        /* Mengatur lebar kolom */
+        tr:nth-child(2) td:first-child { /* Kolom Menu */
+            width: 25%;
+        }
+        tr:nth-child(2) td:last-child { /* Kolom Konten */
+            width: 75%;
+        }
+
+
+        /* Styling Sidebar (Menu) */
+        .sidebar-content {
+            background-color: #2c3e50; /* Warna gelap */
+            padding: 20px;
+            min-height: 250px;
+        }
+
+        .sidebar-content b {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            color: #f1c40f; /* Kuning cerah sebagai aksen */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+        }
+        
+        /* Membuat item menu terlihat seperti link */
+        .sidebar-content > br + * {
+            display: block;
+            padding: 8px 0;
+            cursor: pointer;
+            color: #bdc3c7;
+            transition: color 0.3s, background-color 0.3s, padding-left 0.3s;
+            text-decoration: none;
+        }
+        
+        .sidebar-content > br + *:hover {
+            color: #2c3e50;
+            background-color: #3498db; /* Efek hover biru */
+            padding-left: 15px; /* Sedikit pergeseran */
+        }
+
+        /* Styling Content */
+        .content-area {
+            background-color: #ffffff; /* Konten area putih agar lebih mudah dibaca */
+            color: #333;
+            padding: 25px;
+            min-height: 250px;
+        }
+
+        .content-area h2 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+
+        /* --- 4. Footer (Copyright) --- */
+        /* td di row terakhir (Footer) */
+        tr:last-child td {
+            background-color: #2980b9; /* Sama dengan header */
+            color: white;
+            padding: 10px 0;
+            font-size: 0.85em;
+            border-top: 2px solid #3498db;
+        }
+
+        /* --- 5. Responsif Sederhana (Media Query) --- */
+        @media (max-width: 768px) {
+            table {
+                width: 100%;
+            }
+
+            /* Membuat Menu dan Konten menjadi tumpukan penuh */
+            tr:nth-child(2) {
+                display: block;
+            }
+
+            tr:nth-child(2) td:first-child,
+            tr:nth-child(2) td:last-child {
+                display: block;
+                width: 100%;
+            }
+            
+            /* Penataan menu pada layar kecil */
+            .sidebar-content {
+                text-align: center;
+            }
+            .sidebar-content b {
+                display: inline-block;
+                margin-right: 15px;
+                border-bottom: none;
+            }
+            .sidebar-content > br + * {
+                display: inline-block;
+                padding: 5px 10px;
+            }
+            .sidebar-content > br + *:hover {
+                padding-left: 10px; /* Hapus pergeseran di HP */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<table width="100%" border="0">
+
+<tr>
+    <td colspan="2">
+        <h1><center><marquee direction="right" scrollamount="10" behavior="alternate">WEB PROMOSI SAYAH</marquee></h1>
+    </td>
+</tr>
+
+<tr valign="top">
+    <td>
+        <div class="sidebar-content"> 
+            <b>JUALAN SAYA NIH BU </b><br />
+            RISOL<br />
+            CIMOL CIMOLAN<br />
+           
+        </div>
+    </td>
+
+    <td height="200">
+        <div class="content-area">
+            <h2>JUALAN SAYA</h2>
+            <p style="color: #333;">
+                Ibu KALO MAU BELI CHAT NOMER SAYA AJA 085811017329
+            </p>
+        </div>
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2">
+        <center>
+            Copyright© 2025 - BLCK ALWAYS
+        </center>
+    </td>
+</tr>
+
+</table>
+
+</body>
+</html>
